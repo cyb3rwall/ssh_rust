@@ -1,0 +1,16 @@
+[package]
+name = "projet2"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+argon2 = "0.5.3"
+clap = { version = "4.5.37", features = ["derive"] }
+color-eyre = "0.6.4"
+rpassword = "7.4.0"
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+rand = "0.8" 
+ed25519-dalek = "2.1.1"
+base64 = "0.22.1"
+ssh-keys = "0.1.4"

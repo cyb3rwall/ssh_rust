@@ -1,0 +1,39 @@
+ssh implémenté par Hamid Zénine et Romain Sarti.
+
+Toute la partie non-bonus a été implémenté hormis la confidentialité de la communication (non chiffré). Et l'intégrité est "partielle" (TCP).
+Dans les bonus on a implémenté :
+- Les deux méthodes d'authentification
+- Serveur multi-utilisateur
+- Historique de commande relatif à la session
+
+Nous avons ajouté un utilisateur de test au fichier contenant les mots de passe : {Nom d'utilisateur, mot de passe} = {user, password}
+
+Utilisation de notre projet ssh :
+
+Add_user : permet d'ajouter un utilisateur de façon sécurisé à la base de donnée du site.
+cargo run --bin add_user
+-->Votre nom d'utilisateur désiré puis votre mot de passe vous seront demandés.
+
+Server : 
+cargo run --bin server
+ou 
+cargo run --bin server port
+--> Rien de plus à faire, le serveur est lancé en écoute sur 127.0.0.1:port, port par défaut = 1234 (sinon le renseigner)
+--> Vous pouvez voir à l'écran les connexions reçus, acceptés, refusés, terminés. Et les commandes reçus.
+
+Client : les deux auth sont implementés
+cargo run --bin client <IP> <PORT> username <-p | -k FICHIER>
+--> Une fois lancé, vous serez invité à rentrer votre mot de passe (si auth par clé la verif se fait automatiquement)
+--> Si vous avez oublié votre mot de passe, c'est pas de chance.
+--> Une fois connecté, vous pouvez utiliser les commandes ls, cd, pwd, env et history. De plus vous pouvez modifier et set les variables d'environnement en dehors de celles de la liste suivante : ["USER", "PWD", "OLDPWD"].
+
+client_dir/* : fichiers nécessaires pour le client
+
+server_dir/* : fichiers nécessaires pour le server
+
+Plus de détails sur l'implémentation :
+-La connexion utilise le protocole TCP afin de garantir l'intégrité des données.
+-Les commandes ls, cd et pwd utilisent les variables d'environnement, cd est la seule qui les modifie.
+- history affiche les commandes utilisées depuis le debut de la session seulement (ce qui est fait dans le vrai ssh), sinon il fautdrait stocker les history de chaque user dans un fichier a part (ou faire un json)
+-Dans ce projet on utilise de sérialisation, principalement côté serveur pour lire et écrire les informations des utilisateurs dans un fichier.
+-On utilise clap pour parser les arguments.
